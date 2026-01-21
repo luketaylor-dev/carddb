@@ -1,0 +1,216 @@
+# Component Patterns
+
+## Text Component Usage
+
+- **ALWAYS use the Text component wrapper for all text content in the front-end project**
+- **NEVER use raw HTML text elements (h1, h2, h3, h4, p, span) directly**
+- The Text component provides centralized text styling through variants and props
+
+### Text Component Import:
+
+```typescript
+import { Text } from "@/components/atoms/text";
+```
+
+### Text Variants:
+
+- `heading1` - For main page titles (text-5xl)
+- `heading2` - For section titles (text-3xl)
+- `heading3` - For subsection titles (text-2xl)
+- `heading4` - For smaller headings (text-xl)
+- `paragraph` - For body text (text-base)
+- `small` - For smaller text (text-sm)
+- `mini` - For very small text (text-xs)
+
+### Text Props:
+
+- `variant` - The text variant (heading1, heading2, heading3, heading4, paragraph, small, mini)
+- `as` - The HTML element type (h1, h2, h3, h4, p, span) - defaults to 'p'
+- `color` - Text color (primary, secondary, error, success, warning, black, white) - defaults to 'black'
+- `weight` - Font weight (bold, regular, medium, semibold) - defaults based on variant
+- `className` - Additional CSS classes (optional)
+
+### Usage Examples:
+
+**Headings:**
+
+```typescript
+<Text variant="heading1" as="h1">Main Title</Text>
+<Text variant="heading2" as="h2">Section Title</Text>
+<Text variant="heading3" as="h3">Subsection Title</Text>
+```
+
+**Body Text:**
+
+```typescript
+<Text variant="paragraph">Regular paragraph text</Text>
+<Text variant="small">Smaller text content</Text>
+<Text variant="mini">Very small text</Text>
+```
+
+**With Color and Weight:**
+
+```typescript
+<Text variant="heading2" color="primary" weight="bold">Colored Heading</Text>
+<Text variant="paragraph" color="secondary" weight="medium">Styled Paragraph</Text>
+```
+
+### Rules:
+
+1. **ALWAYS** use the Text component instead of raw HTML text elements
+2. **ALWAYS** specify the appropriate `variant` prop for semantic styling
+3. **ALWAYS** use the `as` prop to match the semantic HTML element (h1, h2, h3, h4, p, span)
+4. Use `variant` to control size and font family, `color` for colors, and `weight` for font weights
+5. The Text component automatically applies the correct default weight based on variant if not specified
+
+## Component Syntax and Type Definitions
+
+- **ALWAYS use `const` syntax for component declarations** - Use arrow function syntax with `const` instead of `function` keyword
+- **ALWAYS use `type` for component props** - Use `type` instead of `interface` for component prop definitions
+
+### Component Declaration:
+
+```typescript
+// Good: const syntax
+export const ComponentName = ({ prop1, prop2 }: ComponentNameProps) => {
+  return <div>...</div>;
+};
+
+// Avoid: function keyword
+export function ComponentName({ prop1, prop2 }: ComponentNameProps) {
+  return <div>...</div>;
+}
+```
+
+### Props Type Definition:
+
+```typescript
+// Good: type for props
+export type ComponentNameProps = {
+  prop1: string;
+  prop2?: number;
+};
+
+// Avoid: interface for props
+export interface ComponentNameProps {
+  prop1: string;
+  prop2?: number;
+}
+```
+
+### Complete Example:
+
+```typescript
+export type StyleCardProps = {
+  style: Style;
+  imageUrl?: string;
+  className?: string;
+};
+
+export const StyleCard = ({ style, imageUrl, className }: StyleCardProps) => {
+  return <div className={className}>{/* component content */}</div>;
+};
+```
+
+### Rules:
+
+1. **ALWAYS** use `const ComponentName = () => {}` syntax instead of `function ComponentName() {}`
+2. **ALWAYS** use `type` instead of `interface` for component props
+3. **Exception**: Next.js page components (`app/` directory) may use `export default function` as per Next.js conventions
+4. When extending React types, use `type` with intersection: `type Props = React.HTMLAttributes<HTMLDivElement> & { customProp: string }`
+
+## Dialog Components
+
+- **ALWAYS create separate dialog components** - Never inline Dialog components directly in other components
+- **ALWAYS place dialog components in the `molecules/` folder** - Dialogs are reusable UI components
+- **ALWAYS follow the dialog component naming pattern** - Use descriptive names ending with `-dialog` (e.g., `image-delete-dialog`, `enquiry-delete-dialog`)
+- **NEVER use Dialog primitives directly in feature components** - Extract dialog logic into dedicated dialog components
+
+### Dialog Component Structure:
+
+```
+components/
+  molecules/
+    image-delete-dialog/
+      index.ts
+      image-delete-dialog.tsx
+    enquiry-delete-dialog/
+      index.ts
+      enquiry-delete-dialog.tsx
+```
+
+### Dialog Component Pattern:
+
+```typescript
+// molecules/image-delete-dialog/image-delete-dialog.tsx
+export type ImageDeleteDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+};
+
+export const ImageDeleteDialog = ({
+  open,
+  onOpenChange,
+  onConfirm,
+}: ImageDeleteDialogProps) => {
+  const handleConfirm = () => {
+    onConfirm();
+    onOpenChange(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>{/* Dialog content */}</DialogContent>
+    </Dialog>
+  );
+};
+```
+
+### Usage in Components:
+
+```typescript
+// Good: Using separate dialog component
+import { ImageDeleteDialog } from "@/src/components/molecules/image-delete-dialog";
+
+const MyComponent = () => {
+  const [showDialog, setShowDialog] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setShowDialog(true)}>Delete</Button>
+      <ImageDeleteDialog
+        open={showDialog}
+        onOpenChange={setShowDialog}
+        onConfirm={handleDelete}
+      />
+    </>
+  );
+};
+
+// Bad: Inline dialog
+const MyComponent = () => {
+  return (
+    <Dialog open={showDialog} onOpenChange={setShowDialog}>
+      <DialogContent>{/* Dialog content */}</DialogContent>
+    </Dialog>
+  );
+};
+```
+
+### Rules:
+
+1. **ALWAYS** create a separate component file for each dialog
+2. **ALWAYS** place dialog components in `src/components/molecules/`
+3. **ALWAYS** use kebab-case for dialog component folder and file names
+4. **ALWAYS** export dialog components from an `index.ts` file
+5. **ALWAYS** include `open`, `onOpenChange`, and `onConfirm` props in dialog components
+6. **NEVER** inline Dialog components in feature/organism components
+7. **NEVER** use Dialog primitives directly outside of dialog component files
+
+## Scope
+
+These rules apply to:
+- All files in `src/Client.Operations/src/components/` and subdirectories
+- All component-related files (`.tsx`, `.ts`, `.css`, etc.)
+- All text content throughout the front-end application

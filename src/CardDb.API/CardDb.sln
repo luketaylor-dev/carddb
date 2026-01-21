@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardDb.Domain", "CardDb.Domain\CardDb.Domain.csproj", "{EB14B422-3D3E-4AA3-B3E6-51654D121091}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardDb.Application", "CardDb.Application\CardDb.Application.csproj", "{6070AA35-EE00-44A2-8B82-5B29D890BEBA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardDb.Infrastructure", "CardDb.Infrastructure\CardDb.Infrastructure.csproj", "{CBA2F99C-D7CB-43CB-8CDA-2B1655F26D5F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardDb.API", "CardDb.API\CardDb.API.csproj", "{7196766F-ABA0-4509-84DE-8CD73D74500D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB14B422-3D3E-4AA3-B3E6-51654D121091}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB14B422-3D3E-4AA3-B3E6-51654D121091}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB14B422-3D3E-4AA3-B3E6-51654D121091}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB14B422-3D3E-4AA3-B3E6-51654D121091}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6070AA35-EE00-44A2-8B82-5B29D890BEBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6070AA35-EE00-44A2-8B82-5B29D890BEBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6070AA35-EE00-44A2-8B82-5B29D890BEBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6070AA35-EE00-44A2-8B82-5B29D890BEBA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CBA2F99C-D7CB-43CB-8CDA-2B1655F26D5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBA2F99C-D7CB-43CB-8CDA-2B1655F26D5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBA2F99C-D7CB-43CB-8CDA-2B1655F26D5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBA2F99C-D7CB-43CB-8CDA-2B1655F26D5F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7196766F-ABA0-4509-84DE-8CD73D74500D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7196766F-ABA0-4509-84DE-8CD73D74500D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7196766F-ABA0-4509-84DE-8CD73D74500D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7196766F-ABA0-4509-84DE-8CD73D74500D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

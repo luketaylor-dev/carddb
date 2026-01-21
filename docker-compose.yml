@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  carddb-postgres:
+    image: postgres:16
+    container_name: carddb-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: carddb
+      POSTGRES_USER: carddb
+      POSTGRES_PASSWORD: carddb
+    ports:
+      - "2345:5432"
+    volumes:
+      - carddb_pgdata:/var/lib/postgresql/data
+
+volumes:
+  carddb_pgdata:
